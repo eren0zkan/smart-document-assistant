@@ -1,0 +1,20 @@
+# Python & Sanal Ortam
+backend/venv/
+__pycache__/
+*.pyc
+
+# Node.js & Frontend Build
+frontend/node_modules/
+frontend/dist/
+
+# Gizli Anahtarlar (API Key, DB Şifreleri)
+.env
+backend/.env
+frontend/.env
+
+# Yerel Vektör DB ve Yüklenen Test PDF'leri
+backend/chroma_db/
+backend/uploads/
+
+# macOS Sistem Dosyaları
+.DS_Store
