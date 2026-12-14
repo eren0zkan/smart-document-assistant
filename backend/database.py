@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, URL
+from sqlalchemy.orm import sessionmaker, DeclarativeBase
 
 # variables in .env file are loaded into the environment variables.
 load_dotenv()
@@ -27,3 +28,15 @@ connection_url = URL.create(
 
 # database engine is being created.
 engine = create_engine(connection_url)
+
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
+class Base(DeclarativeBase):
+    pass
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()

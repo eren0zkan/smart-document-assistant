@@ -1,5 +1,9 @@
+import models
+
+Base.metadata.create_all(bind=engine)
+
 from fastapi import FastAPI
-from database import engine
+from database import engine, Base
 from sqlalchemy import text
 
 app = FastAPI(title="Smart Document Assistant API")
